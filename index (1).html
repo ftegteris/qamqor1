@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qamqor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#176B5B">
+<meta name="application-name" content="Qamqor">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Qamqor">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#F4F8F7;--surf:#fff;--tx:#172D32;--tx2:#50636A;--act:#176B5B;--on:#fff;--bd:#687E82;--err:#B42318;--soft:#E9F0EE;--okb:#E3F2EC;--okt:#14513f;--wb:#F5EFDC;--wt:#6b4a0a;--dis:#E6ECEA;--dist:#6a7a7e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0f1a1c;--surf:#16262a;--tx:#eaf2f1;--tx2:#a9bcc0;--act:#5cc2a9;--on:#0b1d19;--bd:#8aa1a5;--err:#ff9d92;--soft:#1d3237;--okb:#1d3a31;--okt:#9be0cb;--wb:#3a3320;--wt:#f0d28a;--dis:#22343a;--dist:#8fa3a7}}
+:root[data-theme="dark"]{--page:#0f1a1c;--surf:#16262a;--tx:#eaf2f1;--tx2:#a9bcc0;--act:#5cc2a9;--on:#0b1d19;--bd:#8aa1a5;--err:#ff9d92;--soft:#1d3237;--okb:#1d3a31;--okt:#9be0cb;--wb:#3a3320;--wt:#f0d28a;--dis:#22343a;--dist:#8fa3a7}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--tx);font:400 16px/24px "Noto Sans",system-ui,sans-serif}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surf);border-bottom:1px solid var(--soft);z-index:5}
+.top .bar{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:24px}
+.top .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--act)}.brand i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--act);color:var(--on);display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.tabs{display:flex;gap:4px;flex:1}.tools{display:flex;gap:8px;align-items:center}.top .tab{padding:0 18px;border-radius:10px;font-weight:600;color:var(--tx2)}.top .tab:hover{background:var(--soft)}.top .tab[aria-current=page]{background:var(--soft);color:var(--act);box-shadow:inset 0 -3px 0 var(--act)}
+.tbtn{min-width:44px;min-height:44px;padding:4px 10px;font-size:20px;line-height:1}
+.lthrow{display:flex;justify-content:flex-end;margin-bottom:8px}
+.top a,.back{color:var(--tx2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+main{max-width:1200px;margin:0 auto;padding:32px 24px 48px}
+.eyebrow{display:flex;justify-content:space-between;color:var(--tx2);font-size:14px;line-height:20px;text-transform:uppercase}
+.eyebrow b{color:var(--act)}
+h1{font-size:28px;line-height:36px;font-weight:700;margin:16px 0 8px}
+h2{font-size:24px;line-height:32px;font-weight:600;margin:0 0 16px}
+h3{font-size:20px;line-height:28px;font-weight:600;margin:0;overflow-wrap:anywhere}
+.sub{color:var(--tx2);margin:0 0 16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+.note{background:var(--soft);border-radius:12px;padding:24px;margin:16px 0 32px}
+.note p{margin:8px 0 0;color:var(--tx2)}.note strong{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--soft);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.card.out{background:var(--surf);border:1px solid var(--soft)}
+.card p{margin:0;color:var(--tx2);overflow-wrap:anywhere}
+.badge{border-radius:6px;padding:4px 8px;font-size:14px;line-height:20px}
+.b-ok{background:var(--okb);color:var(--okt)}.b-rv{background:var(--wb);color:var(--wt)}.b-dr{background:var(--dis);color:var(--tx2)}
+.btn{min-height:56px;padding:8px 16px;border-radius:8px;border:2px solid var(--act);background:var(--surf);color:var(--act);font:600 16px/24px "Noto Sans",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.p{background:var(--act);color:var(--on)}
+.btn:disabled{background:var(--dis);border-color:var(--dis);color:var(--dist);cursor:not-allowed}
+.btn.full{width:100%}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.side{background:var(--surf);border:1px solid var(--soft);border-radius:12px;padding:24px;display:grid;gap:16px}
+.toggle{display:none}
+.chk{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 16px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);cursor:pointer}
+.chk input{width:24px;height:24px;accent-color:var(--act);flex:none}
+.link{background:none;border:0;color:var(--act);font:600 16px/24px "Noto Sans",system-ui,sans-serif;min-height:44px;cursor:pointer;text-align:left;padding:0}
+.field label{display:block;font-weight:600;margin-bottom:8px}
+.field input{width:100%;min-height:56px;padding:8px 16px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);color:var(--tx);font:inherit}
+.field input::placeholder{color:var(--tx2);opacity:1}
+.field input[aria-invalid=true]{border:2px solid var(--err)}
+.hint{color:var(--tx2);font-size:14px;line-height:20px;margin:8px 0 0}
+.error{color:var(--err);font-size:14px;line-height:20px;margin:8px 0 0}
+.form{display:grid;gap:24px;max-width:640px}
+.stat{background:var(--surf);border:1px solid var(--soft);border-radius:12px;padding:24px;display:grid;gap:16px;align-self:start}
+.view[hidden]{display:none}
+.view{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+.why{color:var(--tx2);font-size:14px;line-height:20px;margin:0}
+.center{max-width:480px;margin:48px auto;text-align:center;display:grid;gap:16px;justify-items:center}
+.spin{width:48px;height:48px;border:4px solid var(--soft);border-top-color:var(--act);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none;border-top-color:var(--soft);border-right-color:var(--act)}}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--surf);color:var(--tx);padding:24px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .acts{display:grid;gap:12px;margin-top:16px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px;min-width:640px}
+th,td{border:1px solid var(--soft);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.trow{display:flex;gap:8px;align-items:center}
+.trow input{flex:1;min-width:0;min-height:56px;padding:8px 16px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);color:var(--tx);font:inherit}
+.trow .btn{min-width:56px;padding:8px}
+.alarm{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:20;max-width:560px;margin:0 auto;background:var(--wb);color:var(--wt);border:2px solid var(--act);border-radius:12px;padding:16px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.alarm[hidden]{display:none}
+.alarm{flex-wrap:wrap}.alact{display:flex;gap:8px;flex-wrap:wrap}
+.field select{width:100%;min-height:56px;padding:8px 16px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);color:var(--tx);font:inherit}
+.sli{display:flex;gap:8px;align-items:center;border:1px solid var(--soft);border-radius:10px;padding:8px 8px 8px 16px}
+.sli span{flex:1;min-width:0;overflow-wrap:anywhere}
+.sli .btn{min-width:48px;min-height:48px;padding:4px 8px}
+
+.login{position:fixed;inset:0;z-index:60;background:var(--page);overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 32px) 16px calc(env(safe-area-inset-bottom,0px) + 32px)}
+.login[hidden]{display:none}
+.lcard{width:100%;max-width:440px}
+.logo{width:72px;height:72px;border-radius:20px;background:var(--act);color:var(--on);display:flex;align-items:center;justify-content:center;font:700 40px/1 "Noto Sans",system-ui,sans-serif;margin:0 0 16px}
+.lcard h1{margin:0 0 8px}
+.feat{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.feat li{display:flex;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--soft);border-radius:12px;padding:12px 16px}
+.lpanel{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:24px;display:grid;gap:16px}
+.lerr{color:var(--err);font-weight:600;margin:0}
+.lerr[hidden]{display:none}
+.lpanel[hidden]{display:none}
+footer{max-width:1200px;margin:0 auto;padding:0 24px 32px;color:var(--tx2);font-size:14px;line-height:20px}
+@media (max-width:767px){
+main{padding:24px 16px 32px}footer{padding:0 16px 24px}
+.cols{grid-template-columns:1fr;gap:24px}
+.cards{grid-template-columns:1fr}
+.toggle{display:flex;width:100%}
+.side.collapsible{display:none}.side.collapsible.open{display:grid}
+.side .closeb{display:inline-flex}
+}
+.side .closeb{display:none}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0}
+.calhead h2{text-transform:capitalize;text-align:center;flex:1;margin:0}
+.calhead .btn{min-width:48px;min-height:48px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{text-align:center;color:var(--tx2);font-size:14px;line-height:20px}
+.day{min-height:84px;border-radius:10px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);font:inherit;cursor:pointer;padding:8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.day:hover{border-color:var(--act)}.day.today{border:2px solid var(--act)}.day.empty{visibility:hidden;pointer-events:none}
+.day .n{font-weight:600}
+.day .tag{font-size:14px;line-height:20px;font-weight:700;border-radius:6px;padding:0 8px;background:var(--act);color:var(--on)}
+@media (max-width:767px){.cgrid{gap:4px}.day{min-height:64px;padding:6px}}
+.home{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+aside.today{background:var(--surf);border:1px solid var(--soft);border-radius:16px;padding:24px;display:grid;gap:16px}aside.today h2{margin:0}aside.today .hint{margin:0}
+.trow2{display:grid;gap:2px;padding:12px 16px;border-radius:10px;background:var(--soft)}.trow2 span{color:var(--tx2);font-size:14px;line-height:20px}
+.dnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.dnav .btn{min-width:48px;min-height:48px;padding:4px 12px}.dcur{display:grid;min-width:200px;text-align:center;padding:0 8px}.dcur b{font-size:20px;line-height:28px}.dcur span{color:var(--tx2);font-size:14px;line-height:20px}
+.card{border-left:6px solid var(--wt)}.card.out{border-left-color:var(--act)}
+.day{border-radius:12px}.day.today .n{background:var(--act);color:var(--on);border-radius:50%;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}
+.cgrid + .hint{margin-top:16px}
+@media (max-width:767px){.top .bar{padding:8px 16px;flex-wrap:wrap;gap:8px}.tabs{order:3;flex-basis:100%}.top .tab{flex:1;justify-content:center}.tools{margin-left:auto}.home{grid-template-columns:1fr;gap:24px}aside.today{order:-1}.dcur{flex:1}}
+</style>
+</head>
+<body>
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="lt">
+<div class="lcard">
+<div class="lthrow"><button class="btn tbtn" id="lth" type="button" aria-label="Включить тёмную тему" title="Тёмная / светлая тема">🌙</button></div>
+<div class="logo" aria-hidden="true">Q</div>
+<h1 id="lt">Добро пожаловать в Qamqor</h1>
+<p class="sub">Спокойный уход за близкими: график лекарств, напоминания и проверка назначений в одном месте.</p>
+<ul class="feat"><li><span aria-hidden="true">💊</span>График лекарств по дням</li><li><span aria-hidden="true">⏰</span>Напоминания как будильник</li><li><span aria-hidden="true">📷</span>Сканер упаковки и рецепта</li></ul>
+<div class="lpanel" id="lpick" hidden><p style="margin:0;font-weight:600">Выберите аккаунт</p><div id="lacc" style="display:grid;gap:8px"></div><button class="btn p full" type="button" id="ladd">+ Новый аккаунт</button></div>
+<div class="lpanel" id="lnew">
+<div class="field"><label for="ln">Как вас зовут?</label><input id="ln" autocomplete="off" maxlength="40" placeholder="Например: Айгерим"></div>
+<div class="field"><label for="lp1">Придумайте PIN-код (4 цифры)</label><input id="lp1" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></div>
+<div class="field"><label for="lp2">Повторите PIN-код</label><input id="lp2" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></div>
+<button class="btn p full" type="button" id="lcreate">Создать аккаунт и войти</button>
+<button class="link" type="button" id="lnback" hidden>← К выбору аккаунта</button>
+</div>
+<div class="lpanel" id="lold" hidden>
+<p style="margin:0;font-weight:600" id="lhi"></p>
+<div class="field"><label for="lp">PIN-код</label><input id="lp" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></div>
+<button class="btn p full" type="button" id="llogin">Войти</button>
+<button class="link" type="button" id="lback">← Другой аккаунт</button>
+<button class="link" type="button" id="lreset">Забыли PIN-код? Задать новый</button>
+<button class="link" type="button" id="ldel">Удалить аккаунт и его график</button>
+</div>
+<p class="lerr" id="lerr" role="alert" hidden></p>
+<button class="btn full" type="button" id="inst" hidden style="margin-bottom:16px">📲 Установить приложение</button>
+<p class="hint" id="iosh" hidden>Чтобы установить на iPhone: нажмите «Поделиться» в Safari и выберите «На экран «Домой»».</p>
+<p class="hint">У каждого аккаунта свой график и свои звуки. Данные хранятся только на этом устройстве и не переносятся на другие. PIN-код защищает от случайного просмотра, но не шифрует данные.</p>
+</div></div>
+
+<div class="alarm" id="alarm" role="alert" hidden><strong id="altx"></strong><div class="alact"><button class="btn p" id="alx" type="button">Принял(а)</button><button class="btn" id="alz" type="button">Отложить на 5 мин</button></div></div>
+<header class="top"><div class="bar"><a class="brand" href="#" id="brand" aria-label="Qamqor — на главную"><i aria-hidden="true">Q</i>Qamqor</a><nav class="tabs" aria-label="Основные разделы"><a class="tab" href="#" id="tabh" aria-current="page">Главная</a><a class="tab" href="#" id="nav">График ухода</a></nav><div class="tools"><button class="btn" id="lo" type="button" style="min-height:44px;padding:4px 12px">Выйти</button><button class="btn tbtn" id="th" type="button" aria-label="Включить тёмную тему" title="Тёмная / светлая тема">🌙</button></div></div></header>
+<main>
+
+<!-- Home -->
+<section class="view" id="v0">
+<h1 id="hello">Здравствуйте!</h1>
+<p class="sub">Календарь ухода за мамой. Выберите день, чтобы открыть график.</p>
+<div class="note" id="cbn" role="status" tabindex="-1" hidden style="background:var(--okb);color:var(--okt);margin:16px 0"><strong id="cbt"></strong></div>
+<div class="home">
+<div>
+<div class="calhead"><button class="btn" id="cprev" type="button" aria-label="Предыдущий месяц">‹</button><h2 id="cttl" aria-live="polite"></h2><button class="btn" id="cnext" type="button" aria-label="Следующий месяц">›</button></div>
+<div class="cgrid" id="cdow"></div>
+<div class="cgrid" id="cdays" style="margin-top:6px"></div>
+<p class="hint">✓ — график на этот день сохранён.</p>
+</div>
+<aside class="today" aria-label="Сегодня"><div><h2 id="tdate"></h2><p class="hint" style="margin-top:4px">Лекарства на сегодня</p></div><div id="tlist" style="display:grid;gap:8px"></div><p class="hint" id="nxal" style="margin:0"></p><button class="btn p full" id="topen" type="button">Открыть график на сегодня</button></aside>
+</div>
+</section>
+
+<!-- F01 Catalog -->
+<section class="view" id="v1">
+<h1>График ухода</h1>
+<div class="dnav"><button class="btn" id="dprev" type="button" aria-label="Предыдущий день">‹</button><div class="dcur" aria-live="polite"><b id="dlab"></b><span id="dwd"></span></div><button class="btn" id="dnext" type="button" aria-label="Следующий день">›</button><button class="btn" id="dtoday" type="button">Сегодня</button></div>
+<p>Гульмира, проверьте записи перед передачей близким.</p>
+<div class="cols">
+<div>
+<div class="note" id="banner" role="status" tabindex="-1" hidden style="background:var(--okb);color:var(--okt)"><strong id="bt"></strong></div>
+<div class="note"><strong id="ncount"></strong><p>Распознавание может ошибиться. Сверьте название, дозировку и время с назначением врача.</p></div>
+<h2>Лекарства в графике</h2>
+<div class="cards" id="cards"></div>
+</div>
+<div>
+<button class="btn toggle" id="tg" aria-expanded="false" aria-controls="who">Кому передать график (<span id="wc">2</span>)</button>
+<div class="side collapsible" id="who">
+<h2 style="margin:0;font-size:20px;line-height:28px">Кому передать график</h2>
+<label class="chk"><input type="checkbox" name="r" checked> <span>Сиделка</span></label>
+<label class="chk"><input type="checkbox" name="r" checked> <span>Брат</span></label>
+<button class="btn closeb" id="cl" type="button">Готово</button>
+</div>
+<div style="display:grid;gap:16px;margin-top:16px">
+<button class="btn p full" id="chk">→ Проверить график</button>
+<button class="link" type="button" id="add">+ Добавить вручную</button>
+<button class="btn full" type="button" id="svday">Сохранить этот график</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- F02/F03/F04/F05 Form -->
+<section class="view" id="v2" hidden>
+<a class="back" href="#" id="bk">← График</a>
+<h1>Проверка лекарства и графика</h1>
+<p class="sub">Для мамы · перед передачей близким</p>
+<div class="cols">
+<form class="form" id="f" novalidate>
+<div class="note" id="scan" style="margin:0" hidden><strong>Сканер упаковки и рецепта</strong>
+<p>Сфотографируйте упаковку или рецепт: программа прочитает название, дозировку, время приёма и состав и заполнит поля ниже.</p>
+<button class="btn p full" type="button" id="sc" style="margin-top:16px">📷 Сканировать упаковку или рецепт</button>
+<input type="file" id="sf" accept="image/*" hidden>
+<p class="hint" id="sm" role="status" aria-live="polite"></p>
+<p class="hint" id="sres" hidden></p></div>
+<div class="note" style="margin:0"><strong>Распознавание может ошибиться</strong><p>Сверьте поля с назначением врача. Исправьте ошибки вручную до сохранения.</p></div>
+<div class="field"><label for="n">Название лекарства</label><input id="n" maxlength="100" autocomplete="off" aria-describedby="nh ne"><p class="error" id="ne" role="alert" hidden>! Укажите название лекарства.</p><p class="hint" id="nh">Сверьте с назначением врача. <span id="nc">0</span>/100</p></div>
+<div class="field"><label for="d">Дозировка</label><input id="d" aria-describedby="de"><p class="error" id="de" role="alert" hidden>! Укажите дозировку из назначения врача. Если текст не читается, уточните его у специалиста.</p></div>
+<fieldset id="tf" style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:600;margin-bottom:8px;padding:0">Время приёма</legend>
+<div id="tl" style="display:grid;gap:8px"></div>
+<button class="link" type="button" id="ta">+ Добавить время</button>
+<p class="hint">Будильник сработает в это время в дни, отмеченные в календаре, пока страница открыта.</p></fieldset>
+<div class="field"><label for="snd">Звук напоминания</label><select id="snd"></select>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" id="spv">▶ Прослушать</button><button class="btn" type="button" id="sman">🎵 Мои звуки: музыка и голос</button></div></div>
+<fieldset id="rf" style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:600;margin-bottom:8px;padding:0">Кому передать график</legend>
+<label class="chk"><input type="checkbox" name="r2" checked> <span>Сиделка</span></label>
+<label class="chk"><input type="checkbox" name="r2"> <span>Брат</span></label></fieldset>
+<label class="chk"><input type="checkbox" id="ok"> <span>Я сверила данные с назначением</span></label>
+<p class="error" id="oe" role="alert" hidden>! Отметьте, что данные сверены с назначением.</p>
+<p class="error" id="se" role="alert" hidden></p>
+<button class="btn p full" type="button" id="sv">Сохранить график</button>
+<button class="btn full" type="button" id="cn">Отменить и удалить лекарство</button>
+<p class="hint" style="margin-top:-8px">Перед удалением попросим подтверждение.</p>
+</form>
+<aside class="stat" aria-live="polite"><span class="badge b-dr" id="sb">— Черновик</span><h3 id="st">Учебный препарат А</h3><p class="why" id="ss" style="font-size:16px;line-height:24px">Дозировка не указана.</p></aside>
+</div>
+</section>
+
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+<h2 id="dt" style="font-size:20px;line-height:28px">Добавить график на другие дни?</h2>
+<p class="sub" id="dsub"></p>
+<div class="acts"><button class="btn p" id="d1" type="button"></button><button class="btn p" id="d2" type="button"></button><button class="btn" id="d0" type="button">Только этот день</button><button class="btn" id="dx" type="button">Не сохранять</button></div>
+</dialog>
+
+<dialog id="sdlg" aria-labelledby="sdt" style="max-width:520px">
+<h2 id="sdt" style="font-size:20px;line-height:28px;margin:0 0 8px">Мои звуки</h2>
+<p class="sub">Добавьте свою музыку или запишите голос, например: «Мама, пора принять лекарство».</p>
+<div class="acts" style="margin-top:0">
+<button class="btn" type="button" id="smus">🎵 Добавить музыку (файл)</button>
+<input type="file" id="sfx" accept="audio/*" hidden>
+<div class="field"><label for="sname">Название записи голоса</label><input id="sname" maxlength="40" placeholder="Например: Напоминание от Айгерим"></div>
+<button class="btn" type="button" id="srec">🎙 Записать голос</button>
+</div>
+<p class="hint" id="smsg" role="status" aria-live="polite"></p>
+<ul id="slist" style="list-style:none;padding:0;margin:16px 0;display:grid;gap:8px"></ul>
+<div class="acts"><button class="btn" type="button" id="snot">🔔 Разрешить уведомления</button><button class="btn p" type="button" id="sclose">Готово</button></div>
+</dialog>
+<dialog id="dlg2" aria-labelledby="ddt">
+<h2 id="ddt" style="font-size:20px;line-height:28px">Точно удалить лекарство?</h2>
+<p class="sub">Оно сразу пропадёт из графика ухода. Это действие нельзя отменить.</p>
+<div class="acts"><button class="btn p" id="dn" type="button">Нет, оставить</button><button class="btn" id="dy" type="button">Да, удалить</button></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+var $=function(s){return document.querySelector(s)},DEF='Учебный препарат А',DT=['08:00','20:00'],tried=false,timer,editing=null,cur=1,nid=Date.now();
+var scanComp='',meds=[],sched={},curId=null;
+function clone(a){return JSON.parse(JSON.stringify(a))}
+function saveStore(){if(!curId)return;try{localStorage.setItem('qamqor_days_'+curId,JSON.stringify(days));localStorage.setItem('qamqor_sched_'+curId,JSON.stringify(sched))}catch(e){}}
+function persist(){if(!selKey)return;if(meds.length){days[selKey]=1;sched[selKey]=clone(meds)}else{delete days[selKey];delete sched[selKey]}saveStore();renderCal();updateNext()}
+function find(id){return meds.filter(function(m){return m.id===id})[0]}
+function render(){var box=$('#cards');box.innerHTML='';
+meds.forEach(function(m){var c=document.createElement('article');c.className='card'+(m.saved?' out':'');
+var bd=document.createElement('span');bd.className='badge '+(m.saved?'b-ok':'b-rv');bd.textContent=m.saved?'✓ Проверено':'! Нужна сверка';
+var h=document.createElement('h3');h.textContent=m.name;var p=document.createElement('p');
+p.textContent=m.saved?'Доза: '+m.dose+' · Время: '+m.times.join(', ')+' · Получат: '+(m.rec.join(', ')||'никто')+(m.comp?' · Состав: '+m.comp:''):'Название и время распознаны. Дозировка ещё не сверена.';
+var b=document.createElement('button');b.className='btn';b.textContent='→ '+(m.saved?'Открыть запись':'Сверить запись');b.onclick=function(){openForm(m.id)};
+c.append(bd,h,p,b);box.appendChild(c)});
+var n=meds.filter(function(m){return!m.saved}).length;$('#ncount').textContent=!meds.length?'На этот день лекарств пока нет. Нажмите «+ Добавить вручную».':n?'Требуют сверки: '+n:'Все записи проверены'}
+function go(n){cur=n;[0,1,2].forEach(function(i){$('#v'+i).hidden=n!==i});$('#tabh').setAttribute('aria-current',n===0?'page':'false');$('#nav').setAttribute('aria-current',n===0?'false':'page');window.scrollTo(0,0)}
+function openForm(id){editing=id;var m=id?find(id):null;tried=false;$('#banner').hidden=true;$('#se').hidden=true;
+$('#n').value=m&&m.saved?m.name:'';$('#n').placeholder=m?m.name:'Например: Учебный препарат В';
+$('#d').value=m?m.dose:'';setTimes(m?m.times:DT);$('#ok').checked=!!(m&&m.saved);
+document.querySelectorAll('input[name=r2]').forEach(function(i){var l=i.parentNode.textContent.trim();i.checked=m?m.rec.indexOf(l)>-1:l==='Сиделка'});
+scanComp=m&&m.comp?m.comp:'';showComp();fillSounds(m&&m.sound||'default');$('#sm').textContent='';upd();go(2)}
+function curName(){var v=$('#n').value.trim();return v||(editing?find(editing).name:'')}
+document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){openForm(1)}});
+$('#chk').onclick=function(){var m=meds.filter(function(m){return!m.saved})[0]||meds[0];openForm(m?m.id:null)};
+$('#add').onclick=function(){openForm(null)};
+$('#bk').onclick=$('#nav').onclick=function(e){e.preventDefault();go(1)};
+$('#tabh').onclick=$('#brand').onclick=function(e){e.preventDefault();go(0)};
+function upd(){var d=$('#d').value.trim(),ok=$('#ok').checked,n=curName();
+$('#d').setAttribute('aria-invalid',tried&&!d?'true':'false');$('#de').hidden=!(tried&&!d);
+$('#n').setAttribute('aria-invalid',tried&&!n?'true':'false');$('#ne').hidden=!(tried&&!n);
+$('#oe').hidden=!(tried&&!ok);
+$('#sb').className='badge '+(d&&ok?'b-ok':'b-dr');$('#sb').textContent=d&&ok?'✓ Проверено':'— Черновик';
+$('#st').textContent=n||'Без названия';$('#ss').textContent=d?(ok?'Готово к сохранению.':'Отметьте сверку с назначением.'):'Дозировка не указана.';
+$('#nc').textContent=$('#n').value.length}
+['#n','#d'].forEach(function(s){$(s).oninput=upd});$('#ok').onchange=upd;
+function save(){tried=true;upd();
+var n=curName(),d=$('#d').value.trim(),ok=$('#ok').checked,se=$('#se'),miss=[];
+if(!n)miss.push('укажите название');if(!d)miss.push('укажите дозировку');if(!ok)miss.push('отметьте сверку с назначением');
+if(miss.length){se.hidden=false;se.textContent='! Не сохранено: '+miss.join(', ')+'.';se.scrollIntoView({block:'center'});(!n?$('#n'):!d?$('#d'):$('#ok')).focus({preventScroll:true});return}
+se.hidden=true;
+var rec=[].map.call(document.querySelectorAll('input[name=r2]:checked'),function(i){return i.parentNode.textContent.trim()}),t=getTimes();if(!t.length)t=DT.slice();
+var m=editing?find(editing):null;
+if(m){m.name=n;m.dose=d;m.times=t;m.rec=rec;m.saved=true;m.comp=scanComp;m.sound=$('#snd').value}else{meds.push({id:nid++,name:n,dose:d,times:t,rec:rec,comp:scanComp,sound:$('#snd').value,saved:true})}
+editing=null;persist();render();clearTimeout(timer);
+$('#bt').textContent='Сохраняем «'+n+'»…';$('#banner').hidden=false;go(1);$('#banner').focus();
+timer=setTimeout(function(){$('#bt').textContent='Сохранено: «'+n+'» теперь в графике ухода.'},800)};
+$('#sv').onclick=save;
+$('#f').onsubmit=function(e){e.preventDefault()};
+['#n','#d'].forEach(function(q){$(q).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();save()}}});
+function doDel(){var del=editing&&find(editing);clearTimeout(timer);
+if(del){meds=meds.filter(function(m){return m.id!==editing});$('#bt').textContent='Лекарство «'+del.name+'» удалено из графика.';$('#banner').hidden=false}else{$('#banner').hidden=true}
+editing=null;tried=false;$('#se').hidden=true;persist();render();go(1);if(del)$('#banner').focus()}
+$('#cn').onclick=function(){var m=editing&&find(editing);if(m){$('#ddt').textContent='Точно удалить «'+m.name+'»?';$('#dlg2').showModal()}else{doDel()}};
+$('#dy').onclick=function(){$('#dlg2').close();doDel()};
+$('#dn').onclick=function(){$('#dlg2').close()};
+/* times (alarm-style) */
+function addTime(v){var row=document.createElement('div');row.className='trow';var i=document.createElement('input');i.type='time';i.value=v||'08:00';i.setAttribute('aria-label','Время приёма');
+var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='✕';b.setAttribute('aria-label','Удалить это время');
+b.onclick=function(){if($('#tl').children.length>1)row.remove()};row.append(i,b);$('#tl').appendChild(row)}
+function setTimes(a){$('#tl').innerHTML='';(a&&a.length?a:DT).forEach(addTime)}
+function getTimes(){var r=[].map.call($('#tl').querySelectorAll('input'),function(i){return i.value}).filter(Boolean);return r.filter(function(v,i){return r.indexOf(v)===i}).sort()}
+$('#ta').onclick=function(){addTime('12:00');$('#tl').lastChild.querySelector('input').focus()};
+var tg=$('#tg'),w=$('#who');
+function wc(){$('#wc').textContent=document.querySelectorAll('input[name=r]:checked').length}
+document.querySelectorAll('input[name=r]').forEach(function(i){i.onchange=wc});
+function pan(o){w.classList.toggle('open',o);tg.setAttribute('aria-expanded',o)}
+tg.onclick=function(){pan(!w.classList.contains('open'))};
+$('#cl').onclick=function(){pan(false);tg.focus()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){pan(false);tg.focus()}});
+/* calendar */
+var MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var now=new Date(),vy=now.getFullYear(),vm=now.getMonth(),selKey='',selLab='',selDate=null,days={};
+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;$('#cdow').appendChild(e)});
+function ck(y,m,d){return y+'-'+(m+1)+'-'+d}
+function renderCal(){$('#cttl').textContent=MN[vm]+' '+vy;var box=$('#cdays');box.innerHTML='';
+renderToday();var first=(new Date(vy,vm,1).getDay()+6)%7,total=new Date(vy,vm+1,0).getDate();
+for(var i=0;i<first;i++){var e=document.createElement('div');e.className='day empty';box.appendChild(e)}
+for(var d=1;d<=total;d++){(function(d){var k=ck(vy,vm,d),b=document.createElement('button');b.type='button';
+b.className='day'+(d===now.getDate()&&vm===now.getMonth()&&vy===now.getFullYear()?' today':'');
+b.setAttribute('aria-label',d+' '+MG[vm]+(days[k]?', график сохранён':''));
+b.innerHTML='<span class="n">'+d+'</span>'+(days[k]?'<span class="tag">✓</span>':'<span></span>');
+b.onclick=function(){pick(new Date(vy,vm,d));go(1)};box.appendChild(b)})(d)}}
+function shiftM(n){vm+=n;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}renderCal()}
+$('#cprev').onclick=function(){shiftM(-1)};$('#cnext').onclick=function(){shiftM(1)};
+var WDN=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+function pick(d){selDate=d;vy=d.getFullYear();vm=d.getMonth();selKey=ck(vy,vm,d.getDate());selLab=d.getDate()+' '+MG[vm]+' '+vy;$('#dlab').textContent=selLab;$('#dwd').textContent=WDN[d.getDay()]+(selKey===ck(now.getFullYear(),now.getMonth(),now.getDate())?' · сегодня':'');$('#banner').hidden=true;meds=clone(sched[selKey]||[]);editing=null;render();renderCal()}
+function stepDay(n){pick(new Date(selDate.getFullYear(),selDate.getMonth(),selDate.getDate()+n))}
+$('#dprev').onclick=function(){stepDay(-1)};$('#dnext').onclick=function(){stepDay(1)};$('#dtoday').onclick=function(){pick(new Date())};
+$('#topen').onclick=function(){pick(new Date());go(1)};
+function renderToday(){var t=new Date(),a=(sched[ck(t.getFullYear(),t.getMonth(),t.getDate())]||[]).filter(function(m){return m.saved}),box=$('#tlist');$('#tdate').textContent=WDN[t.getDay()]+', '+t.getDate()+' '+MG[t.getMonth()];box.innerHTML='';
+if(!a.length){var p=document.createElement('p');p.className='hint';p.textContent='На сегодня лекарств нет. Откройте график и добавьте первое.';box.appendChild(p);return}
+a.forEach(function(m){var r=document.createElement('div');r.className='trow2';var n=document.createElement('b');n.textContent=m.name;var x=document.createElement('span');x.textContent=m.dose+' · '+m.times.join(', ');r.append(n,x);box.appendChild(r)})}
+function greet(){$('#hello').textContent='Здравствуйте'+(prof?', '+prof.name:'')+'!'}
+var WD=['по воскресеньям','по понедельникам','по вторникам','по средам','по четвергам','по пятницам','по субботам'];
+function applyDays(scope){var d=selDate,wd=d.getDay(),y=d.getFullYear(),m=d.getMonth(),cnt=0;function mark(k){days[k]=1;sched[k]=clone(meds);cnt++}
+if(scope==='day'){mark(selKey)}else{var a=scope==='month'?new Date(y,m,1):new Date(y,0,1),b=scope==='month'?new Date(y,m+1,0):new Date(y,11,31);
+for(var x=new Date(a);x<=b;x.setDate(x.getDate()+1)){if(x.getDay()===wd){mark(ck(x.getFullYear(),x.getMonth(),x.getDate()))}}}
+saveStore();
+$('#dlg').close();renderCal();
+$('#cbt').textContent=scope==='day'?'✓ График на '+selLab+' сохранён.':'✓ График добавлен '+WD[wd]+' '+(scope==='month'?'на весь '+MN[m]+' '+y:'на весь '+y+' год')+' ('+cnt+' дн.).';
+$('#cbn').hidden=false;go(0);$('#cbn').focus()}
+$('#svday').onclick=function(){if(!meds.length){$('#bt').textContent='Сначала добавьте лекарство в график этого дня.';$('#banner').hidden=false;$('#banner').focus();return}var wd=selDate.getDay();$('#dsub').textContent='Выбран день: '+selLab+'. Добавить этот график '+WD[wd]+'?';
+$('#d1').textContent='Весь месяц: '+MN[selDate.getMonth()]+' ('+WD[wd]+')';$('#d2').textContent='Весь '+selDate.getFullYear()+' год ('+WD[wd]+')';$('#dlg').showModal()};
+$('#d0').onclick=function(){applyDays('day')};$('#d1').onclick=function(){applyDays('month')};$('#d2').onclick=function(){applyDays('year')};
+$('#dx').onclick=function(){$('#dlg').close()};
+/* alarm */
+var fired={},actx;
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(t){var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.2,actx.currentTime+t);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.2)})}catch(e){}}
+function tick(){var n=new Date(),k=ck(n.getFullYear(),n.getMonth(),n.getDate()),cm=n.getHours()*60+n.getMinutes(),due=[],label='';
+(sched[k]||[]).forEach(function(m){if(!m.saved)return;(m.times||[]).forEach(function(t){var p=t.split(':'),diff=cm-((+p[0])*60+(+p[1])),fk=k+t+m.id;
+if(diff>=0&&diff<=2&&!fired[fk]){fired[fk]=1;if(due.indexOf(m)<0)due.push(m);label=t}})});
+if(due.length)showAlarm(due,label);updateNext()}
+function updateNext(){var e=$('#nxal');if(!e)return;var n=new Date(),k=ck(n.getFullYear(),n.getMonth(),n.getDate()),cm=n.getHours()*60+n.getMinutes(),best=null,any=false;
+(sched[k]||[]).forEach(function(m){if(!m.saved)return;(m.times||[]).forEach(function(t){any=true;var p=t.split(':'),v=(+p[0])*60+(+p[1]);if(v>cm&&(!best||v<best.v))best={v:v,t:t,n:m.name}})});
+e.textContent=best?'⏰ Ближайший сигнал: '+best.t+' ('+best.n+'). Звонит, пока приложение открыто.':(any?'Сегодня все сигналы уже прошли.':'Сигналов на сегодня нет.')}
+/* sounds + alarm */
+var sounds=[],curAudio=null,curUrl=null,beepT=null,pvT=null,ringDue=null,snoozeT=null,ringT=null,rec=null,rtimer=null;
+function idbOpen(){return new Promise(function(res,rej){try{var q=indexedDB.open('qamqor_sounds',1);q.onupgradeneeded=function(){q.result.createObjectStore('s',{keyPath:'id'})};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}})}
+function idbDo(mode,fn){return idbOpen().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('s',mode),r=fn(tx.objectStore('s'));tx.oncomplete=function(){res(r&&r.result)};tx.onerror=tx.onabort=function(){rej(tx.error)}})})}
+function sMsg(t){$('#smsg').textContent=t}
+function fillSounds(sel){var e=$('#snd'),v=sel||e.value||'default';e.innerHTML='';var o=document.createElement('option');o.value='default';o.textContent='Стандартный сигнал';e.appendChild(o);
+sounds.forEach(function(s){var p=document.createElement('option');p.value=s.id;p.textContent=(s.kind==='voice'?'🎙 ':'🎵 ')+s.name;e.appendChild(p)});
+e.value=sounds.some(function(s){return s.id===v})?v:'default'}
+function stopSound(){if(curAudio){curAudio.onended=null;curAudio.pause();curAudio=null}if(curUrl){URL.revokeObjectURL(curUrl);curUrl=null}clearInterval(beepT);beepT=null}
+function playSound(id,loop){stopSound();var s=sounds.filter(function(x){return x.id===id})[0];
+if(!s){beep();if(loop)beepT=setInterval(beep,1600);return Promise.resolve()}
+curUrl=URL.createObjectURL(s.blob);curAudio=new Audio(curUrl);curAudio.loop=!!loop;return Promise.resolve(curAudio.play())}
+var playingId=null;
+function renderSounds(){var ul=$('#slist');ul.innerHTML='';
+if(!sounds.length){var li=document.createElement('li');li.className='hint';li.textContent='Пока нет своих звуков.';ul.appendChild(li);return}
+sounds.forEach(function(s){var li=document.createElement('li');li.className='sli';var n=document.createElement('span');n.textContent=(s.kind==='voice'?'🎙 ':'🎵 ')+s.name;
+var p=document.createElement('button');p.type='button';p.className='btn';p.textContent=playingId===s.id?'⏹':'▶';p.setAttribute('aria-label',(playingId===s.id?'Остановить ':'Прослушать ')+s.name);
+p.onclick=function(){if(playingId===s.id){stopSound();playingId=null;renderSounds();return}playingId=s.id;renderSounds();playSound(s.id,false).then(function(){if(curAudio)curAudio.onended=function(){playingId=null;renderSounds()}}).catch(function(){playingId=null;renderSounds();sMsg('Не удалось воспроизвести этот файл.')})};
+var d=document.createElement('button');d.type='button';d.className='btn';d.textContent='🗑';d.setAttribute('aria-label','Удалить '+s.name);
+d.onclick=function(){stopSound();playingId=null;sounds=sounds.filter(function(x){return x.id!==s.id});idbDo('readwrite',function(st){return st.delete(s.id)}).catch(function(){});renderSounds();fillSounds();sMsg('Звук удалён. Лекарства с ним теперь используют стандартный сигнал.')};
+li.append(n,p,d);ul.appendChild(li)})}
+function addSound(name,kind,blob){var s={id:'s'+Date.now(),name:name.slice(0,40),kind:kind,blob:blob,type:blob.type,owner:curId};sounds.push(s);
+idbDo('readwrite',function(st){return st.put(s)}).catch(function(){sMsg('Браузер не сохраняет звуки: они пропадут после закрытия страницы.')});renderSounds();fillSounds($('#snd').value)}
+$('#sman').onclick=function(){stopSound();playingId=null;renderSounds();sMsg('');$('#sdlg').showModal()};
+$('#sclose').onclick=function(){$('#sdlg').close()};
+$('#sdlg').addEventListener('close',function(){if(rec){try{rec.stop()}catch(e){}}stopSound();playingId=null;fillSounds($('#snd').value)});
+$('#smus').onclick=function(){$('#sfx').click()};
+$('#sfx').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
+if(!/^audio\//.test(f.type)&&!/\.(mp3|wav|ogg|m4a|aac|flac|opus|webm)$/i.test(f.name)){sMsg('Выберите аудиофайл (mp3, wav, m4a, ogg).');return}
+if(f.size>10*1024*1024){sMsg('Файл больше 10 МБ. Выберите короче или сожмите его.');return}
+addSound(f.name.replace(/\.[^.]+$/,'')||'Музыка','music',f);sMsg('Музыка добавлена.')};
+$('#srec').onclick=function(){if(rec){rec.stop();return}
+if(!navigator.mediaDevices||!window.MediaRecorder){sMsg('Запись голоса не поддерживается в этом браузере.');return}
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){var chunks=[],r=new MediaRecorder(stream),sec=0,mt=r.mimeType||'audio/webm';rec=r;
+r.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+r.onstop=function(){clearInterval(rtimer);stream.getTracks().forEach(function(t){t.stop()});rec=null;$('#srec').textContent='🎙 Записать голос';
+var bl=new Blob(chunks,{type:mt});if(bl.size<1000){sMsg('Запись получилась пустой. Попробуйте ещё раз.');return}
+var n=$('#sname').value.trim()||('Голос '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));addSound(n,'voice',bl);$('#sname').value='';sMsg('Голос записан и сохранён.')};
+r.start();$('#srec').textContent='⏹ Остановить запись (0 с)';sMsg('Говорите. Запись идёт до 60 секунд.');
+rtimer=setInterval(function(){sec++;$('#srec').textContent='⏹ Остановить запись ('+sec+' с)';if(sec>=60)r.stop()},1000)
+}).catch(function(){sMsg('Нет доступа к микрофону. Разрешите его в настройках браузера.')})};
+$('#snot').onclick=function(){if(!window.Notification){sMsg('Уведомления не поддерживаются в этом браузере.');return}
+Promise.resolve(Notification.requestPermission()).then(function(p){sMsg(p==='granted'?'Уведомления включены: они появятся, когда вкладка в фоне.':'Уведомления не разрешены.')})};
+$('#spv').onclick=function(){var b=$('#spv');if(pvT){clearTimeout(pvT);pvT=null;stopSound();b.textContent='▶ Прослушать';return}
+b.textContent='⏹ Остановить';var end=function(){pvT=null;stopSound();b.textContent='▶ Прослушать'};playSound($('#snd').value,false).then(function(){if(curAudio)curAudio.onended=function(){clearTimeout(pvT);end()}}).catch(end);pvT=setTimeout(end,10000)};
+function stopRing(){stopSound();clearTimeout(ringT);$('#alarm').hidden=true}
+function showAlarm(due,label){ringDue=due;var txt='⏰ '+label+' — пора: '+due.map(function(m){return m.name+(m.dose?' ('+m.dose+')':'')}).join(', ');$('#altx').textContent=txt;$('#alarm').hidden=false;
+playSound(due[0].sound||'default',true).catch(function(){$('#altx').textContent=txt+' (браузер заблокировал звук: нажмите любую кнопку)';beep()});
+try{if(navigator.vibrate)navigator.vibrate([400,200,400])}catch(e){}
+try{if(window.Notification&&Notification.permission==='granted'&&document.hidden)new Notification('Qamqor',{body:txt})}catch(e){}
+clearTimeout(ringT);ringT=setTimeout(stopRing,180000)}
+$('#alx').onclick=function(){clearTimeout(snoozeT);stopRing()};
+$('#alz').onclick=function(){var d=ringDue;stopRing();clearTimeout(snoozeT);snoozeT=setTimeout(function(){showAlarm(d,'Повтор')},300000)};
+function loadSounds(){sounds=[];fillSounds('default');idbDo('readonly',function(st){return st.getAll()}).then(function(a){sounds=(a||[]).filter(function(x){return !x.owner||x.owner===curId});fillSounds()}).catch(function(){})}
+fillSounds('default');
+setInterval(tick,15000);tick();
+/* contrast table */
+function lum(h){var c=h.replace('#','').match(/../g).map(function(x){x=parseInt(x,16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function cr(a,b){var x=lum(a),y=lum(b),l=Math.max(x,y),d=Math.min(x,y);return (l+.05)/(d+.05)}
+
+/* OCR scanner via Claude (sample capability) */
+function showComp(){var e=$('#sres');e.hidden=!scanComp;e.textContent=scanComp?'Состав: '+scanComp:''}
+var PER={1:['08:00'],2:['08:00','20:00'],3:['08:00','14:00','20:00'],4:['08:00','12:00','16:00','20:00']};
+function toBlob(f,max){return createImageBitmap(f).then(function(b){var k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(function(res){c.toBlob(function(x){res(x||f)},'image/jpeg',.88)})}).catch(function(){return f})}
+/*OCRSTART*/
+var OCR_LANGS='rus+eng'; /* для казахского: 'rus+eng+kaz' (первый запуск загрузит больше данных) */
+var O_DOSE=/(\d+(?:[.,]\d+)?)\s*(мг|мкг|мл|ме|ед|г|mg|mcg|µg|ml|iu|g)(?![а-яёa-z])/i;
+var O_TIME=/(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)/g;
+var O_PER=/(\d)\s*раз[а]?\s*(?:в|\/)\s*(?:день|сутки|сут)/i;
+var O_COMP=/(?:состав|composition|құрамы|действующее вещество)\s*[:\-]?\s*([\s\S]+?)(?=показани|применен|противопоказ|способ|дозировк|срок годности|производител|indications|storage|хранить|$)/i;
+var O_NOTES=['до еды','после еды','во время еды','перед сном','натощак','курс','запивать водой'];
+var O_SKIP=/^(rx|состав|composition|таблетки|tablets|капсулы|для приема внутрь)$/i;
+function ocrName(lines){var best='',score=0;lines.forEach(function(L){var good=L.words.filter(function(w){return w.conf>=50});if(!good.length)return;
+var t=good.map(function(w){return w.text}).join(' '),letters=(t.match(/\p{L}/gu)||[]).length;
+if(letters<4||O_SKIP.test(t.trim()))return;if(O_DOSE.test(t)&&letters<8)return;
+var hs=good.map(function(w){return w.h}).sort(function(x,y){return x-y}),h=hs[Math.floor(hs.length/2)];
+if(h>score){score=h;best=t}});return best.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')}
+function ocrParse(lines){var flat=lines.map(function(L){return L.words.map(function(w){return w.text}).join(' ')}).join('\n').replace(/\s+/g,' '),m=O_DOSE.exec(flat),dose=m?m[1].replace(',','.')+' '+m[2]:'',tm={};
+flat.replace(O_TIME,function(x,h,mi){tm[('0'+h).slice(-2)+':'+mi]=1;return x});
+m=O_PER.exec(flat);var per=m?+m[1]:0;m=O_COMP.exec(flat);var comp=m?m[1].replace(/^[\s.;,]+|[\s.;,]+$/g,'').slice(0,300):'';
+var low=flat.toLowerCase(),notes=O_NOTES.filter(function(n){return low.indexOf(n)>-1}).join(', '),name=ocrName(lines);
+return{readable:flat.length>=8&&!!(name||dose||comp),name:name,dose:dose,times:Object.keys(tm).sort(),perDay:per,composition:comp,notes:notes}}
+function ocrLines(data){return(data.lines||[]).map(function(L){return{words:(L.words||[]).map(function(w){return{text:String(w.text||'').trim(),conf:w.confidence,h:(w.bbox?w.bbox.y1-w.bbox.y0:0)}}).filter(function(w){return w.text&&w.conf>=30})}}).filter(function(L){return L.words.length})}
+/*OCREND*/
+(function(){if(!window.Tesseract)return;
+var worker=null;
+function getWorker(){if(!worker){var st=$('#sm');worker=Tesseract.createWorker(OCR_LANGS,1,{logger:function(m){
+var N={'loading tesseract core':'Загрузка движка','initializing tesseract':'Запуск движка','loading language traineddata':'Загрузка языковых данных','initializing api':'Настройка','recognizing text':'Чтение текста'},p=typeof m.progress==='number'?' '+Math.round(m.progress*100)+'%':'';
+st.textContent=(N[m.status]||m.status||'Работаем')+p+(m.status==='recognizing text'?'':' (первый раз нужен интернет)');console.log('OCR',m.status,m.progress)}}).catch(function(e){worker=null;throw e})}return worker}
+$('#scan').hidden=false;$('#sc').onclick=function(){$('#sf').click()};
+$('#sf').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
+var st=$('#sm'),b=$('#sc');b.disabled=true;st.textContent='Готовим фото…';
+toBlob(f,2200).then(function(bl){return Promise.race([getWorker(),new Promise(function(_,no){setTimeout(function(){worker=null;no(new Error('Загрузка идёт слишком долго (больше 2 минут). Проверьте интернет или откройте страницу через VPN и обновите её'))},120000)})]).then(function(w){return w.recognize(bl)})}).then(function(res){
+var r=ocrParse(ocrLines(res.data));
+if(!r.readable){st.textContent='Не удалось прочитать текст. Сфотографируйте ближе, при хорошем свете и без бликов, или введите данные вручную.';return}
+if(r.name)$('#n').value=r.name.slice(0,100);
+if(r.dose)$('#d').value=r.dose.slice(0,60);
+var tm=r.times,auto=false;if(!tm.length&&PER[r.perDay]){tm=PER[r.perDay];auto=true}
+if(tm.length)setTimes(tm);
+scanComp=r.composition||'';showComp();
+st.textContent='Распознано автоматически: проверьте поля и сверьте с назначением врача.'+(auto?' Время подобрано по числу приёмов в день.':'')+(r.notes?' Указание: '+r.notes+'.':'');
+upd();$('#n').focus()}).catch(function(e){st.textContent='Не получилось распознать: '+((e&&e.message)||e||'неизвестная ошибка')+'. Попробуйте ещё раз или введите данные вручную.';console.error(e)}).then(function(){b.disabled=false})}})();
+/* theme toggle */
+function applyTheme(t,save){var d=t==='dark';document.documentElement.setAttribute('data-theme',t);['#th','#lth'].forEach(function(q){var b=$(q);if(!b)return;b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Включить светлую тему':'Включить тёмную тему')});
+if(save){try{localStorage.setItem('qamqor_theme',t)}catch(e){}}}
+var st0=null;try{st0=localStorage.getItem('qamqor_theme')}catch(e){}
+applyTheme(st0||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),false);
+var tg=function(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true)};$('#th').onclick=tg;if($('#lth'))$('#lth').onclick=tg;
+/* accounts */
+var PK='qamqor_profiles',profs=[],prof=null,chosen=null,resetFor=null,fails=0,lockUntil=0,delArm=false;
+function loadProfs(){try{profs=JSON.parse(localStorage.getItem(PK)||'[]')}catch(e){profs=[]}
+try{var old=JSON.parse(localStorage.getItem('qamqor_profile')||'null');if(old&&!profs.length){old.id='p'+Date.now();profs=[old];
+var d0=localStorage.getItem('qamqor_days'),s0=localStorage.getItem('qamqor_sched');if(d0)localStorage.setItem('qamqor_days_'+old.id,d0);if(s0)localStorage.setItem('qamqor_sched_'+old.id,s0);
+localStorage.setItem(PK,JSON.stringify(profs));localStorage.removeItem('qamqor_profile')}}catch(e){}}
+function saveProfs(){try{localStorage.setItem(PK,JSON.stringify(profs))}catch(e){}}
+function hashPin(pin,salt){var s=salt+':'+pin;if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve('d'+h)}
+function lockUI(on){['.top','main','footer'].forEach(function(q){var e=document.querySelector(q);if(e)e.inert=on});$('#login').hidden=!on}
+function lerr(t){var e=$('#lerr');e.textContent=t;e.hidden=!t}
+function showPanel(w){['lpick','lnew','lold'].forEach(function(id){$('#'+id).hidden=id!==w})}
+function loadData(id){curId=id;days={};sched={};try{days=JSON.parse(localStorage.getItem('qamqor_days_'+id)||'{}');sched=JSON.parse(localStorage.getItem('qamqor_sched_'+id)||'{}')}catch(e){days={};sched={}}
+fired={};meds=[];editing=null;selKey='';loadSounds()}
+function renderAcc(){var box=$('#lacc');box.innerHTML='';profs.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='btn full';b.textContent='👤 '+p.name;b.onclick=function(){choose(p)};box.appendChild(b)})}
+function choose(p){chosen=p;lerr('');delArm=false;$('#ldel').textContent='Удалить аккаунт и его график';showPanel('lold');$('#lhi').textContent='Здравствуйте, '+p.name+'! Введите PIN-код.';$('#lp').value='';$('#lp').focus()}
+function showLogin(){lockUI(true);lerr('');resetFor=null;chosen=null;delArm=false;$('#lcreate').textContent='Создать аккаунт и войти';$('#ln').readOnly=false;
+if(!profs.length){showPanel('lnew');$('#lnback').hidden=true;$('#ln').focus()}else{renderAcc();showPanel('lpick')}}
+function enter(p){prof=p;try{sessionStorage.setItem('qamqor_in',p.id)}catch(e){}loadData(p.id);lockUI(false);greet();pick(new Date());renderCal();upd();go(0);updateNext();window.scrollTo(0,0)}
+$('#ladd').onclick=function(){lerr('');resetFor=null;$('#ln').readOnly=false;$('#ln').value=$('#lp1').value=$('#lp2').value='';$('#lcreate').textContent='Создать аккаунт и войти';$('#lnback').hidden=false;showPanel('lnew');$('#ln').focus()};
+$('#lnback').onclick=showLogin;$('#lback').onclick=showLogin;
+$('#lcreate').onclick=function(){var n=$('#ln').value.trim(),p1=$('#lp1').value,p2=$('#lp2').value;
+if(!n){lerr('Введите имя.');$('#ln').focus();return}
+if(!resetFor&&profs.some(function(p){return p.name.toLowerCase()===n.toLowerCase()})){lerr('Аккаунт с таким именем уже есть. Выберите другое имя.');$('#ln').focus();return}
+if(!/^\d{4}$/.test(p1)){lerr('PIN-код должен состоять из 4 цифр.');$('#lp1').focus();return}
+if(p1!==p2){lerr('PIN-коды не совпадают. Введите их ещё раз.');$('#lp2').focus();return}
+var salt=Math.random().toString(36).slice(2);hashPin(p1,salt).then(function(h){var p;
+if(resetFor){p=resetFor;p.salt=salt;p.hash=h}else{p={id:'p'+Date.now(),name:n.slice(0,40),salt:salt,hash:h};profs.push(p)}
+saveProfs();$('#lp1').value=$('#lp2').value='';resetFor=null;enter(p)})};
+$('#llogin').onclick=function(){var now=Date.now();if(now<lockUntil){lerr('Слишком много попыток. Подождите '+Math.ceil((lockUntil-now)/1000)+' с.');return}
+var p=$('#lp').value;if(!/^\d{4}$/.test(p)){lerr('Введите 4 цифры PIN-кода.');$('#lp').focus();return}
+hashPin(p,chosen.salt).then(function(h){if(h===chosen.hash){fails=0;lerr('');$('#lp').value='';enter(chosen)}else{fails++;$('#lp').value='';if(fails>=5){fails=0;lockUntil=Date.now()+30000;lerr('Неверный PIN-код. Подождите 30 с перед новой попыткой.')}else{lerr('Неверный PIN-код. Осталось попыток: '+(5-fails)+'.')}$('#lp').focus()}})};
+$('#lreset').onclick=function(){resetFor=chosen;$('#ln').value=chosen.name;$('#ln').readOnly=true;$('#lp1').value=$('#lp2').value='';$('#lcreate').textContent='Сохранить новый PIN-код и войти';$('#lnback').hidden=false;lerr('График этого аккаунта сохранится.');showPanel('lnew');$('#lp1').focus()};
+$('#ldel').onclick=function(){if(!delArm){delArm=true;this.textContent='Точно удалить «'+chosen.name+'» и весь его график? Нажмите ещё раз';return}
+var id=chosen.id;profs=profs.filter(function(p){return p.id!==id});saveProfs();try{localStorage.removeItem('qamqor_days_'+id);localStorage.removeItem('qamqor_sched_'+id)}catch(e){}
+idbDo('readwrite',function(st){var rq=st.openCursor();rq.onsuccess=function(){var c=rq.result;if(c){if(c.value.owner===id)c.delete();c.continue()}};return rq}).catch(function(){});
+chosen=null;showLogin()};
+[['ln','lcreate'],['lp1','lcreate'],['lp2','lcreate'],['lp','llogin']].forEach(function(x){$('#'+x[0]).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('#'+x[1]).click()}}});
+$('#lo').onclick=function(){try{sessionStorage.removeItem('qamqor_in')}catch(e){}stopRing();stopSound();clearTimeout(snoozeT);curId=null;prof=null;days={};sched={};meds=[];sounds=[];selKey='';render();renderCal();showLogin()};
+loadProfs();var inId=null;try{inId=sessionStorage.getItem('qamqor_in')}catch(e){}
+var inP=profs.filter(function(p){return p.id===inId})[0];
+if(inP){enter(inP)}else{showLogin()}
+upd();go(0);
+
+</script>
+<script>
+/* PWA: офлайн и установка */
+(function(){
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+var dp=null,standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!standalone)document.getElementById('inst').hidden=false});
+document.getElementById('inst').onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;document.getElementById('inst').hidden=true})};
+window.addEventListener('appinstalled',function(){document.getElementById('inst').hidden=true});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone){document.getElementById('iosh').hidden=false}
+})();
+</script>
+</body>
+</html>
