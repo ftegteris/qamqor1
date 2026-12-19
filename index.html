@@ -122,13 +122,13 @@ main{padding:24px 16px 32px}footer{padding:0 16px 24px}
 .day .tag{font-size:14px;line-height:20px;font-weight:700;border-radius:6px;padding:0 8px;background:var(--act);color:var(--on)}
 @media (max-width:767px){.cgrid{gap:4px}.day{min-height:64px;padding:6px}}
 .home{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
-.today{background:var(--surf);border:1px solid var(--soft);border-radius:16px;padding:24px;display:grid;gap:16px}.today h2{margin:0}.today .hint{margin:0}
+aside.today{background:var(--surf);border:1px solid var(--soft);border-radius:16px;padding:24px;display:grid;gap:16px}aside.today h2{margin:0}aside.today .hint{margin:0}
 .trow2{display:grid;gap:2px;padding:12px 16px;border-radius:10px;background:var(--soft)}.trow2 span{color:var(--tx2);font-size:14px;line-height:20px}
 .dnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.dnav .btn{min-width:48px;min-height:48px;padding:4px 12px}.dcur{display:grid;min-width:200px;text-align:center;padding:0 8px}.dcur b{font-size:20px;line-height:28px}.dcur span{color:var(--tx2);font-size:14px;line-height:20px}
 .card{border-left:6px solid var(--wt)}.card.out{border-left-color:var(--act)}
 .day{border-radius:12px}.day.today .n{background:var(--act);color:var(--on);border-radius:50%;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}
 .cgrid + .hint{margin-top:16px}
-@media (max-width:767px){.top .bar{padding:8px 16px;flex-wrap:wrap;gap:8px}.tabs{order:3;flex-basis:100%}.top .tab{flex:1;justify-content:center}.tools{margin-left:auto}.home{grid-template-columns:1fr;gap:24px}.today{order:-1}.dcur{flex:1}}
+@media (max-width:767px){.top .bar{padding:8px 16px;flex-wrap:wrap;gap:8px}.tabs{order:3;flex-basis:100%}.top .tab{flex:1;justify-content:center}.tools{margin-left:auto}.home{grid-template-columns:1fr;gap:24px}aside.today{order:-1}.dcur{flex:1}}
 </style>
 </head>
 <body>
@@ -139,22 +139,26 @@ main{padding:24px 16px 32px}footer{padding:0 16px 24px}
 <h1 id="lt">Добро пожаловать в Qamqor</h1>
 <p class="sub">Спокойный уход за близкими: график лекарств, напоминания и проверка назначений в одном месте.</p>
 <ul class="feat"><li><span aria-hidden="true">💊</span>График лекарств по дням</li><li><span aria-hidden="true">⏰</span>Напоминания как будильник</li><li><span aria-hidden="true">📷</span>Сканер упаковки и рецепта</li></ul>
+<div class="lpanel" id="lpick" hidden><p style="margin:0;font-weight:600">Выберите аккаунт</p><div id="lacc" style="display:grid;gap:8px"></div><button class="btn p full" type="button" id="ladd">+ Новый аккаунт</button></div>
 <div class="lpanel" id="lnew">
 <div class="field"><label for="ln">Как вас зовут?</label><input id="ln" autocomplete="off" maxlength="40" placeholder="Например: Айгерим"></div>
 <div class="field"><label for="lp1">Придумайте PIN-код (4 цифры)</label><input id="lp1" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></div>
 <div class="field"><label for="lp2">Повторите PIN-код</label><input id="lp2" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></div>
-<button class="btn p full" type="button" id="lcreate">Создать профиль и войти</button>
+<button class="btn p full" type="button" id="lcreate">Создать аккаунт и войти</button>
+<button class="link" type="button" id="lnback" hidden>← К выбору аккаунта</button>
 </div>
 <div class="lpanel" id="lold" hidden>
 <p style="margin:0;font-weight:600" id="lhi"></p>
 <div class="field"><label for="lp">PIN-код</label><input id="lp" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></div>
 <button class="btn p full" type="button" id="llogin">Войти</button>
-<button class="link" type="button" id="lreset">Забыли PIN-код? Сбросить профиль</button>
+<button class="link" type="button" id="lback">← Другой аккаунт</button>
+<button class="link" type="button" id="lreset">Забыли PIN-код? Задать новый</button>
+<button class="link" type="button" id="ldel">Удалить аккаунт и его график</button>
 </div>
 <p class="lerr" id="lerr" role="alert" hidden></p>
 <button class="btn full" type="button" id="inst" hidden style="margin-bottom:16px">📲 Установить приложение</button>
 <p class="hint" id="iosh" hidden>Чтобы установить на iPhone: нажмите «Поделиться» в Safari и выберите «На экран «Домой»».</p>
-<p class="hint">Данные хранятся только на этом устройстве. PIN-код защищает от случайного просмотра, но не шифрует данные.</p>
+<p class="hint">У каждого аккаунта свой график и свои звуки. Данные хранятся только на этом устройстве и не переносятся на другие. PIN-код защищает от случайного просмотра, но не шифрует данные.</p>
 </div></div>
 
 <div class="alarm" id="alarm" role="alert" hidden><strong id="altx"></strong><div class="alact"><button class="btn p" id="alx" type="button">Принял(а)</button><button class="btn" id="alz" type="button">Отложить на 5 мин</button></div></div>
@@ -272,9 +276,9 @@ main{padding:24px 16px 32px}footer{padding:0 16px 24px}
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
 var $=function(s){return document.querySelector(s)},DEF='Учебный препарат А',DT=['08:00','20:00'],tried=false,timer,editing=null,cur=1,nid=Date.now();
-var scanComp='',meds=[],sched={};try{sched=JSON.parse(localStorage.getItem('qamqor_sched')||'{}')}catch(e){sched={}}
+var scanComp='',meds=[],sched={},curId=null;
 function clone(a){return JSON.parse(JSON.stringify(a))}
-function saveStore(){try{localStorage.setItem('qamqor_days',JSON.stringify(days));localStorage.setItem('qamqor_sched',JSON.stringify(sched))}catch(e){}}
+function saveStore(){if(!curId)return;try{localStorage.setItem('qamqor_days_'+curId,JSON.stringify(days));localStorage.setItem('qamqor_sched_'+curId,JSON.stringify(sched))}catch(e){}}
 function persist(){if(!selKey)return;if(meds.length){days[selKey]=1;sched[selKey]=clone(meds)}else{delete days[selKey];delete sched[selKey]}saveStore();renderCal();updateNext()}
 function find(id){return meds.filter(function(m){return m.id===id})[0]}
 function render(){var box=$('#cards');box.innerHTML='';
@@ -342,7 +346,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList
 /* calendar */
 var MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var now=new Date(),vy=now.getFullYear(),vm=now.getMonth(),selKey='',selLab='',selDate=null,days={};
-try{days=JSON.parse(localStorage.getItem('qamqor_days')||'{}')}catch(e){days={}}
 ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(d){var e=document.createElement('div');e.className='dow';e.textContent=d;$('#cdow').appendChild(e)});
 function ck(y,m,d){return y+'-'+(m+1)+'-'+d}
 function renderCal(){$('#cttl').textContent=MN[vm]+' '+vy;var box=$('#cdays');box.innerHTML='';
@@ -407,7 +410,7 @@ p.onclick=function(){if(playingId===s.id){stopSound();playingId=null;renderSound
 var d=document.createElement('button');d.type='button';d.className='btn';d.textContent='🗑';d.setAttribute('aria-label','Удалить '+s.name);
 d.onclick=function(){stopSound();playingId=null;sounds=sounds.filter(function(x){return x.id!==s.id});idbDo('readwrite',function(st){return st.delete(s.id)}).catch(function(){});renderSounds();fillSounds();sMsg('Звук удалён. Лекарства с ним теперь используют стандартный сигнал.')};
 li.append(n,p,d);ul.appendChild(li)})}
-function addSound(name,kind,blob){var s={id:'s'+Date.now(),name:name.slice(0,40),kind:kind,blob:blob,type:blob.type};sounds.push(s);
+function addSound(name,kind,blob){var s={id:'s'+Date.now(),name:name.slice(0,40),kind:kind,blob:blob,type:blob.type,owner:curId};sounds.push(s);
 idbDo('readwrite',function(st){return st.put(s)}).catch(function(){sMsg('Браузер не сохраняет звуки: они пропадут после закрытия страницы.')});renderSounds();fillSounds($('#snd').value)}
 $('#sman').onclick=function(){stopSound();playingId=null;renderSounds();sMsg('');$('#sdlg').showModal()};
 $('#sclose').onclick=function(){$('#sdlg').close()};
@@ -439,7 +442,7 @@ try{if(window.Notification&&Notification.permission==='granted'&&document.hidden
 clearTimeout(ringT);ringT=setTimeout(stopRing,180000)}
 $('#alx').onclick=function(){clearTimeout(snoozeT);stopRing()};
 $('#alz').onclick=function(){var d=ringDue;stopRing();clearTimeout(snoozeT);snoozeT=setTimeout(function(){showAlarm(d,'Повтор')},300000)};
-idbDo('readonly',function(st){return st.getAll()}).then(function(a){sounds=a||[];fillSounds()}).catch(function(){});
+function loadSounds(){sounds=[];fillSounds('default');idbDo('readonly',function(st){return st.getAll()}).then(function(a){sounds=(a||[]).filter(function(x){return !x.owner||x.owner===curId});fillSounds()}).catch(function(){})}
 fillSounds('default');
 setInterval(tick,15000);tick();
 /* contrast table */
@@ -494,31 +497,50 @@ if(save){try{localStorage.setItem('qamqor_theme',t)}catch(e){}}}
 var st0=null;try{st0=localStorage.getItem('qamqor_theme')}catch(e){}
 applyTheme(st0||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),false);
 var tg=function(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true)};$('#th').onclick=tg;if($('#lth'))$('#lth').onclick=tg;
-/* login */
-var LK='qamqor_profile',prof=null,fails=0,lockUntil=0,resetArm=false;
-try{prof=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){prof=null}
+/* accounts */
+var PK='qamqor_profiles',profs=[],prof=null,chosen=null,resetFor=null,fails=0,lockUntil=0,delArm=false;
+function loadProfs(){try{profs=JSON.parse(localStorage.getItem(PK)||'[]')}catch(e){profs=[]}
+try{var old=JSON.parse(localStorage.getItem('qamqor_profile')||'null');if(old&&!profs.length){old.id='p'+Date.now();profs=[old];
+var d0=localStorage.getItem('qamqor_days'),s0=localStorage.getItem('qamqor_sched');if(d0)localStorage.setItem('qamqor_days_'+old.id,d0);if(s0)localStorage.setItem('qamqor_sched_'+old.id,s0);
+localStorage.setItem(PK,JSON.stringify(profs));localStorage.removeItem('qamqor_profile')}}catch(e){}}
+function saveProfs(){try{localStorage.setItem(PK,JSON.stringify(profs))}catch(e){}}
 function hashPin(pin,salt){var s=salt+':'+pin;if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
 var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve('d'+h)}
 function lockUI(on){['.top','main','footer'].forEach(function(q){var e=document.querySelector(q);if(e)e.inert=on});$('#login').hidden=!on}
 function lerr(t){var e=$('#lerr');e.textContent=t;e.hidden=!t}
-function showLogin(){lockUI(true);lerr('');resetArm=false;$('#lreset').textContent='Забыли PIN-код? Сбросить профиль';var first=!prof;$('#lnew').hidden=!first;$('#lold').hidden=first;
-if(first){$('#ln').focus()}else{$('#lhi').textContent='Здравствуйте, '+prof.name+'!';$('#lp').value='';$('#lp').focus()}}
-function enter(){greet();try{sessionStorage.setItem('qamqor_in','1')}catch(e){}lockUI(false);window.scrollTo(0,0)}
+function showPanel(w){['lpick','lnew','lold'].forEach(function(id){$('#'+id).hidden=id!==w})}
+function loadData(id){curId=id;days={};sched={};try{days=JSON.parse(localStorage.getItem('qamqor_days_'+id)||'{}');sched=JSON.parse(localStorage.getItem('qamqor_sched_'+id)||'{}')}catch(e){days={};sched={}}
+fired={};meds=[];editing=null;selKey='';loadSounds()}
+function renderAcc(){var box=$('#lacc');box.innerHTML='';profs.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='btn full';b.textContent='👤 '+p.name;b.onclick=function(){choose(p)};box.appendChild(b)})}
+function choose(p){chosen=p;lerr('');delArm=false;$('#ldel').textContent='Удалить аккаунт и его график';showPanel('lold');$('#lhi').textContent='Здравствуйте, '+p.name+'! Введите PIN-код.';$('#lp').value='';$('#lp').focus()}
+function showLogin(){lockUI(true);lerr('');resetFor=null;chosen=null;delArm=false;$('#lcreate').textContent='Создать аккаунт и войти';$('#ln').readOnly=false;
+if(!profs.length){showPanel('lnew');$('#lnback').hidden=true;$('#ln').focus()}else{renderAcc();showPanel('lpick')}}
+function enter(p){prof=p;try{sessionStorage.setItem('qamqor_in',p.id)}catch(e){}loadData(p.id);lockUI(false);greet();pick(new Date());renderCal();upd();go(0);updateNext();window.scrollTo(0,0)}
+$('#ladd').onclick=function(){lerr('');resetFor=null;$('#ln').readOnly=false;$('#ln').value=$('#lp1').value=$('#lp2').value='';$('#lcreate').textContent='Создать аккаунт и войти';$('#lnback').hidden=false;showPanel('lnew');$('#ln').focus()};
+$('#lnback').onclick=showLogin;$('#lback').onclick=showLogin;
 $('#lcreate').onclick=function(){var n=$('#ln').value.trim(),p1=$('#lp1').value,p2=$('#lp2').value;
 if(!n){lerr('Введите имя.');$('#ln').focus();return}
+if(!resetFor&&profs.some(function(p){return p.name.toLowerCase()===n.toLowerCase()})){lerr('Аккаунт с таким именем уже есть. Выберите другое имя.');$('#ln').focus();return}
 if(!/^\d{4}$/.test(p1)){lerr('PIN-код должен состоять из 4 цифр.');$('#lp1').focus();return}
 if(p1!==p2){lerr('PIN-коды не совпадают. Введите их ещё раз.');$('#lp2').focus();return}
-var salt=Math.random().toString(36).slice(2);hashPin(p1,salt).then(function(h){prof={name:n.slice(0,40),salt:salt,hash:h};try{localStorage.setItem(LK,JSON.stringify(prof))}catch(e){}$('#lp1').value=$('#lp2').value='';enter()})};
+var salt=Math.random().toString(36).slice(2);hashPin(p1,salt).then(function(h){var p;
+if(resetFor){p=resetFor;p.salt=salt;p.hash=h}else{p={id:'p'+Date.now(),name:n.slice(0,40),salt:salt,hash:h};profs.push(p)}
+saveProfs();$('#lp1').value=$('#lp2').value='';resetFor=null;enter(p)})};
 $('#llogin').onclick=function(){var now=Date.now();if(now<lockUntil){lerr('Слишком много попыток. Подождите '+Math.ceil((lockUntil-now)/1000)+' с.');return}
 var p=$('#lp').value;if(!/^\d{4}$/.test(p)){lerr('Введите 4 цифры PIN-кода.');$('#lp').focus();return}
-hashPin(p,prof.salt).then(function(h){if(h===prof.hash){fails=0;lerr('');$('#lp').value='';enter()}else{fails++;$('#lp').value='';if(fails>=5){fails=0;lockUntil=Date.now()+30000;lerr('Неверный PIN-код. Подождите 30 с перед новой попыткой.')}else{lerr('Неверный PIN-код. Осталось попыток: '+(5-fails)+'.')}$('#lp').focus()}})};
-$('#lreset').onclick=function(){if(!resetArm){resetArm=true;this.textContent='Точно сбросить? Нажмите ещё раз (график останется)';return}
-try{localStorage.removeItem(LK)}catch(e){}prof=null;fails=0;showLogin()};
+hashPin(p,chosen.salt).then(function(h){if(h===chosen.hash){fails=0;lerr('');$('#lp').value='';enter(chosen)}else{fails++;$('#lp').value='';if(fails>=5){fails=0;lockUntil=Date.now()+30000;lerr('Неверный PIN-код. Подождите 30 с перед новой попыткой.')}else{lerr('Неверный PIN-код. Осталось попыток: '+(5-fails)+'.')}$('#lp').focus()}})};
+$('#lreset').onclick=function(){resetFor=chosen;$('#ln').value=chosen.name;$('#ln').readOnly=true;$('#lp1').value=$('#lp2').value='';$('#lcreate').textContent='Сохранить новый PIN-код и войти';$('#lnback').hidden=false;lerr('График этого аккаунта сохранится.');showPanel('lnew');$('#lp1').focus()};
+$('#ldel').onclick=function(){if(!delArm){delArm=true;this.textContent='Точно удалить «'+chosen.name+'» и весь его график? Нажмите ещё раз';return}
+var id=chosen.id;profs=profs.filter(function(p){return p.id!==id});saveProfs();try{localStorage.removeItem('qamqor_days_'+id);localStorage.removeItem('qamqor_sched_'+id)}catch(e){}
+idbDo('readwrite',function(st){var rq=st.openCursor();rq.onsuccess=function(){var c=rq.result;if(c){if(c.value.owner===id)c.delete();c.continue()}};return rq}).catch(function(){});
+chosen=null;showLogin()};
 [['ln','lcreate'],['lp1','lcreate'],['lp2','lcreate'],['lp','llogin']].forEach(function(x){$('#'+x[0]).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('#'+x[1]).click()}}});
-$('#lo').onclick=function(){try{sessionStorage.removeItem('qamqor_in')}catch(e){}showLogin()};
-var inS=false;try{inS=sessionStorage.getItem('qamqor_in')==='1'}catch(e){}
-if(inS&&prof){lockUI(false)}else{showLogin()}
-greet();pick(new Date());upd();go(0);
+$('#lo').onclick=function(){try{sessionStorage.removeItem('qamqor_in')}catch(e){}stopRing();stopSound();clearTimeout(snoozeT);curId=null;prof=null;days={};sched={};meds=[];sounds=[];selKey='';render();renderCal();showLogin()};
+loadProfs();var inId=null;try{inId=sessionStorage.getItem('qamqor_in')}catch(e){}
+var inP=profs.filter(function(p){return p.id===inId})[0];
+if(inP){enter(inP)}else{showLogin()}
+upd();go(0);
+
 </script>
 <script>
 /* PWA: офлайн и установка */
